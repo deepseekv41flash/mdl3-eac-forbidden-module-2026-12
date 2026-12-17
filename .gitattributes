@@ -1,7 +1,10 @@
 *.md text eol=lf
 *.txt text eol=lf
-*.lua text eol=lf
-*.py text eol=lf
+# Probe source files are preserved byte-for-byte as tested (the original API
+# probe/builders use CRLF; the C/D bridge probes use LF). Do not normalize them:
+# the recorded SHA-256 values and offline-built artifacts depend on exact bytes.
+probes/*/source/*.lua -text
+probes/*/source/*.py -text
 *.patch_0 binary
 *.gpu_resources binary
 *.stream binary
